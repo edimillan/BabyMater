@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baby Mater | Estimulación Temprana</title>
+    <link rel="icon" href="images/logo.png" type="image/png">
+    
+    <!-- Preload critical font -->
+    <link rel="preload" href="fonts/Brown%20Cookies.otf" as="font" type="font/otf" crossorigin>
+    
+    <!-- Google Fonts: Quicksand (Para textos legibles y amigables) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Brown Cookies';
+            src: url('fonts/Brown%20Cookies.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2be66d',
+                        secondary: '#09dbc2',
+                        tertiary: '#ff996a',
+                        quaternary: '#fee055',
+                        'crown-gold': '#fde24e',
+                        'bg-creme': '#fdfbf7',
+                        'text-dark': '#2D3436',
+                        'text-muted': '#5A6D74',
+                    },
+                    fontFamily: {
+                        sans: ['"Quicksand"', 'sans-serif'],
+                        handwriting: ['"Brown Cookies"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Estilos Personalizados con Cache Busting -->
+    <link rel="stylesheet" href="css/style.css?v=1.3">
+</head>
+<body>
+
+    <header class="fixed top-0 left-0 w-full bg-white/85 backdrop-blur-md border-b border-white/40 shadow-sm z-50 transition-all duration-300 header">
+        <nav class="max-w-[1200px] mx-auto px-6 py-4 flex justify-between items-center nav-container">
+            <a href="#" class="no-underline inline-block logo-area">
+                <div class="flex items-center gap-3 logo-wrapper">
+                    <div class="text-4xl font-handwriting tracking-normal brand-wordmark">
+                        <span class="text-primary logo-B1">B</span>
+                        <span class="text-secondary logo-A1">a</span>
+                        <span class="text-tertiary logo-B2">b</span>
+                        <span class="text-quaternary logo-Y1">y</span>
+                        &nbsp;
+                        <span class="text-primary logo-M1">M</span>
+                        <span class="text-secondary logo-A2">a</span>
+                        <span class="text-tertiary logo-T1">t</span>
+                        <span class="text-quaternary logo-E1">e</span>
+                        <span class="text-primary logo-R1 relative">r
+                            <svg class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-4 h-4 fill-crown-gold crown-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M576 136c0 22.09-17.91 40-40 40c-.248 0-.455-.058-.69-.064l-50.06 210.1C481.5 403.5 466.2 416 448 416H128c-18.16 0-33.53-12.48-37.24-29.93L40.69 175.9C40.45 175.9 40.25 176 40 176c-22.09 0-40-17.91-40-40S17.91 96 40 96s40 17.91 40 40c0 8.998-3.033 17.3-8.156 24.08l97.16 77.67c5.441-1.127 10.98-1.748 16.59-1.748c28.32 0 52.88 15.54 65.57 38.31L316.5 142.1C313.7 136.2 312 129.3 312 122c0-25.4 20.6-46 46-46s46 20.6 46 46c0 7.333-1.684 14.16-4.529 20.08L464.9 274.3C477.6 251.5 502.2 236 530.5 236c5.617 0 11.15 .621 16.59 1.748l97.16-77.67C639.1 153.3 636 145 636 136C636 113.9 618.1 96 596 96S576 113.9 576 136zM128 448h320c17.67 0 32 14.33 32 32s-14.33 32-32 32H128c-17.67 0-32-14.33-32-32S110.3 448 128 448z"/></svg>
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+            <ul class="flex gap-8 list-none items-center hidden md:flex nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link active">Inicio</a></li>
+                <li><a href="#quienes-somos" class="nav-link">Quiénes Somos</a></li>
+                <li><a href="#aulas" class="nav-link">Aulas</a></li>
+                <li><a href="#experiencias" class="nav-link">Experiencias</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+
+            <button class="md:hidden bg-transparent border-none text-3xl cursor-pointer menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+        </nav>
+    </header>
+
+    <section class="pt-32 pb-16 lg:pt-40 lg:pb-24 hero-section">
+        <div class="max-w-[1200px] mx-auto px-6 container">
+            <div class="flex flex-col md:flex-row items-center gap-12 hero-container">
+                <div class="w-full md:w-1/2 lg:w-5/12 text-center md:text-left hero-content hero-fade-in">
+                    <h1 class="text-4xl md:text-5xl lg:text-7xl font-handwriting leading-tight mb-6 tracking-wide drop-shadow-sm">
+                        <span class="text-primary">Estimulación</span> 
+                        <span class="text-secondary">temprana</span> 
+                        <span class="text-primary">para la</span> 
+                        <span class="text-tertiary">primera</span> 
+                        <span class="text-quaternary">infancia</span>
+                    </h1>
+                    
+                    <p class="text-base md:text-lg text-text-muted mb-9 font-medium leading-relaxed hero-description">Centro especializado en niños pequeños, enfocado en fortalecer las diferentes inteligencias a través de experiencias que impulsan el desarrollo motriz, sensorial, emocional y del lenguaje.</p>
+ 
+                    <div class="flex flex-col items-center md:items-start gap-2 hero-cta-group">
+                        <a href="https://wa.me/51978671062?text=Hola%20Baby%20Mater%2C%20deseo%20solicitar%20informaci%C3%B3n%20sobre%20el%20nido%20y%20las%20vacantes." target="_blank" class="inline-flex items-center gap-3 bg-primary text-white font-extrabold py-4 px-8 rounded-full text-lg shadow-[0_8px_20px_rgba(0,110,46,0.15)] hover:bg-text-dark hover:-translate-y-1 hover:shadow-[0_12px_25px_rgba(32,58,67,0.15)] active:scale-95 transition-all duration-300 btn-hero-whatsapp">
+                            Solicitar información <span class="text-xl transition-transform duration-300 group-hover:translate-x-2 cta-arrow-icon">→</span>
+                        </a>
+                        <span class="text-sm text-gray-500 font-medium pl-1 cta-subtitle">Respuesta directa y acompañamiento cercano.</span>
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-1/2 lg:w-6/12 lg:ml-auto hero-slide-in">
+                    <div class="hero-image-grid">
+                        <img src="images/aula-pollitos.jpg" alt="Aula Pollitos Baby Mater">
+                        <img src="images/aula-gatitos.jpg" alt="Aula Gatitos Baby Mater">
+                        <img src="images/foto-hero-original.jpg" alt="Experiencias Baby Mater">
+                        <img src="images/aula-creativos.jpg" alt="Aula Creativos Baby Mater">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SECCIÓN 1.5: QUIÉNES SOMOS BABY MATER -->
+    <section id="quienes-somos" class="py-10 px-6 lg:py-16 animated-bg reveal-element">
+        <div class="max-w-[1200px] mx-auto">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="w-full lg:w-5/12 text-center lg:text-left">
+                    <div class="about-image-wrapper">
+                        <img src="images/foto-hero-original.jpg" alt="Baby Mater Quiénes Somos" class="w-full h-auto rounded-[24px] shadow-[0_20px_40px_rgba(32,58,67,0.08)] about-image">
+                    </div>
+                </div>
+                <div class="w-full lg:w-7/12">
+                    <h2 class="font-handwriting about-title"><span class="text-primary">¿Quiénes</span> <span class="text-secondary">somos</span> <span class="text-tertiary">Baby</span> <span class="text-quaternary">Mater?</span></h2>
+                    <p class="about-description">En Baby Mater creemos que los primeros pasos de la vida son los más importantes. Somos un espacio lleno de amor y calidez, dedicado a potenciar el desarrollo integral de tu pequeño. A través del juego, la exploración y un acompañamiento profesional, construimos una base sólida para su futuro.</p>
+                    
+                    <div class="about-icon-box-grid">
+                        <!-- Pilar 1: Verde -->
+                        <div class="about-icon-box box-green">
+                            <div class="icon-circle">🌱</div>
+                            <div>
+                                <h4>Estimulación Oportuna</h4>
+                                <p>Fortalecemos el vínculo afectivo y guiamos el desarrollo natural de tu bebé.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Pilar 2: Turquesa -->
+                        <div class="about-icon-box box-teal">
+                            <div class="icon-circle">🌟</div>
+                            <div>
+                                <h4>Experiencias Significativas</h4>
+                                <p>Situaciones nuevas a través del juego y el movimiento para padres e hijos.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Pilar 3: Coral -->
+                        <div class="about-icon-box box-coral">
+                            <div class="icon-circle">🧸</div>
+                            <div>
+                                <h4>Ambientes Preparados</h4>
+                                <p>Espacios seguros y cálidos diseñados para la libre exploración sensorial.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Pilar 4: Amarillo -->
+                        <div class="about-icon-box box-yellow">
+                            <div class="icon-circle">👨‍👩‍👧‍👦</div>
+                            <div>
+                                <h4>Acompañamiento Familiar</h4>
+                                <p>Trabajamos de la mano con mamá y papá en cada etapa del aprendizaje.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: AULAS / GRUPOS POR EDAD -->
+    <section id="aulas" class="py-10 px-6 lg:py-16 animated-bg reveal-element">
+        <div class="max-w-[1200px] mx-auto">
+            <h2 class="font-handwriting section-title"><span class="text-primary">Nuestras</span> <span class="text-secondary">Aulas</span></h2>
+            
+            <div class="flex flex-wrap justify-center -mx-4 gap-y-8 programs-grid">
+                <!-- Tarjeta 1: AULA POLLITOS (ACTUALIZADA) -->
+                <div class="w-full md:w-1/2 lg:w-1/3 px-4 flex">
+                    <div class="card card-pollitos reveal-element h-full shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition-all">
+                        <div class="relative overflow-hidden group">
+                            <img src="images/aula-pollitos.jpg" alt="Aula Pollitos - Bebés" class="w-full h-64 object-cover transform transition-transform duration-700 group-hover:scale-110 card-img" loading="lazy" decoding="async">
+                            <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div class="absolute -bottom-6 right-6 w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg text-primary text-2xl z-10">
+                                🐣
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3>Aula Pollitos</h3>
+                            <div class="age-badge age-pollitos">De 1 año y 8 meses a 2 años y 1 mes</div>
+                            
+                            <!-- Panel Desplegable con Estilo Cómodo y Limpio -->
+                            <div class="details-panel">
+                                <span class="program-label">Programa de Desarrollo:</span>
+                                <ul class="details-list classroom-program-list">
+                                    <li>Adquisición del lenguaje</li>
+                                    <li>Psicomotricidad gruesa y fina</li>
+                                    <li>Exploración sensorial</li>
+                                    <li>Mejora de la coordinación y equilibrio</li>
+                                    <li>Inteligencia intra e interpersonal</li>
+                                    <li>Despertar a la socialización</li>
+                                    <li>Nuevos vínculos seguros</li>
+                                </ul>
+                            </div>
+                            <button class="btn btn-outline btn-toggle-detail btn-pollitos">Conocer Programa</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: AULA GATITOS (ACTUALIZADA) -->
+                <div class="w-full md:w-1/2 lg:w-1/3 px-4 flex">
+                    <div class="card card-gatitos reveal-element h-full shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition-all delay-100">
+                        <div class="relative overflow-hidden group">
+                            <img src="images/aula-gatitos.jpg" alt="Aula Gatitos - Caminadores" class="w-full h-64 object-cover transform transition-transform duration-700 group-hover:scale-110 card-img" loading="lazy" decoding="async">
+                            <div class="absolute inset-0 bg-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div class="absolute -bottom-6 right-6 w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg text-secondary text-2xl z-10">
+                                🐱
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3>Aula Gatitos</h3>
+                            <div class="age-badge age-gatitos">De 2 años y 2 meses a 2 años y 6 meses</div>
+                            
+                            <!-- Panel Desplegable Aula Gatitos -->
+                            <div class="details-panel">
+                                <span class="program-label">Programa de Desarrollo:</span>
+                                <ul class="details-list kittens-program-list">
+                                    <li>Estimulación del lenguaje</li>
+                                    <li>Reconocimiento de emociones y autonomía</li>
+                                    <li>Socialización y juego colectivo</li>
+                                    <li>Habilidad creativa</li>
+                                    <li>Psicomotricidad gruesa y fina</li>
+                                    <li>Mejora de la coordinación y equilibrio</li>
+                                    <li>Exploración sensorial del entorno</li>
+                                </ul>
+                            </div>
+                            <button class="btn btn-outline btn-toggle-detail btn-gatitos">Conocer Programa</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: AULA CREATIVOS (ACTUALIZADA) -->
+                <div class="w-full md:w-1/2 lg:w-1/3 px-4 flex">
+                    <div class="card card-creativos reveal-element h-full shadow-lg hover:shadow-xl transform hover:-translate-y-2 transition-all delay-200">
+                        <div class="relative overflow-hidden group">
+                            <img src="images/aula-creativos.jpg" alt="Aula Creativos - Exploradores" class="w-full h-64 object-cover transform transition-transform duration-700 group-hover:scale-110 card-img" loading="lazy" decoding="async">
+                            <div class="absolute inset-0 bg-tertiary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div class="absolute -bottom-6 right-6 w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg text-tertiary text-2xl z-10">
+                                🎨
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3>Aula Creativos</h3>
+                            <div class="age-badge age-creativos">De 2 años y 7 meses a 3 años</div>
+                            <div class="service-badge-aprestamiento">Servicio de aprestamiento desde los 3 años</div>
+                            
+                            <!-- Panel Desplegable Aula Creativos -->
+                            <div class="details-panel">
+                                <span class="program-label">Programa de Desarrollo:</span>
+                                <ul class="details-list creative-program-list">
+                                    <li>Psicomotricidad gruesa y fina</li>
+                                    <li>Pensamiento lógico matemático</li>
+                                    <li>Estimulación del lenguaje</li>
+                                    <li>Exploración sensorial</li>
+                                    <li>Socialización y juego colectivo</li>
+                                    <li>Preparación para la lecto escritura</li>
+                                    <li>Autonomía y creatividad</li>
+                                </ul>
+                            </div>
+                            <button class="btn btn-outline btn-toggle-detail btn-creativos">Conocer Programa</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Separador removido según solicitud -->
+    <section id="experiencias" class="experiences-bg animated-bg">
+        <div class="max-w-[1200px] mx-auto px-6 reveal-element py-10 lg:py-16">
+            <h2 class="font-handwriting section-title"><span class="text-primary">La</span> <span class="text-secondary">Experiencia</span> <span class="text-tertiary">en Baby</span> <span class="text-quaternary">Mater</span></h2>
+            
+            <div class="flex flex-wrap justify-center -mx-4 gap-y-8 experiences-grid">
+                <!-- Tarjeta 1: Juego Libre y Sensorial -->
+                <div class="w-full md:w-1/2 lg:w-1/4 px-4 flex">
+                    <div class="exp-item relative group overflow-hidden reveal-element">
+                        <div class="overflow-hidden rounded-xl mb-4">
+                            <img src="images/foto-exploracion.jpg" alt="Juego Libre y Sensorial" class="w-full h-48 object-cover transform transition-transform duration-700 group-hover:scale-110 exp-img" loading="lazy" decoding="async">
+                        </div>
+                        <div class="exp-text relative z-10">
+                            <h3>Juego Libre y Sensorial</h3>
+                            <p>Texturas, masas y colores que activan las conexiones neuronales de tu pequeño mientras explora el entorno libremente.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Psicomotricidad Fina y Gruesa -->
+                <div class="w-full md:w-1/2 lg:w-1/4 px-4 flex">
+                    <div class="exp-item w-full">
+                        <div class="exp-img-box">
+                            <img src="images/foto-juego.jpg" alt="Psicomotricidad Baby Mater">
+                        </div>
+                        <div class="exp-text">
+                            <h3>Psicomotricidad Fina y Gruesa</h3>
+                            <p>Circuitos dinámicos y juegos de precisión que brindan seguridad e independencia a cada uno de sus movimientos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Socialización y Afecto -->
+                <div class="w-full md:w-1/2 lg:w-1/4 px-4 flex">
+                    <div class="exp-item relative group overflow-hidden reveal-element delay-200">
+                        <div class="overflow-hidden rounded-xl mb-4">
+                            <img src="images/foto-hero-original.jpg" alt="Socialización y Afecto" class="w-full h-48 object-cover transform transition-transform duration-700 group-hover:scale-110 exp-img" loading="lazy" decoding="async">
+                        </div>
+                        <div class="exp-text relative z-10">
+                            <h3>Socialización y Afecto</h3>
+                            <p>Rondas, juegos compartidos y canciones grupales que fortalecen su inteligencia emocional y la empatía con otros niños.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4: Lenguaje y Expresión -->
+                <div class="w-full md:w-1/2 lg:w-1/4 px-4 flex">
+                    <div class="exp-item relative group overflow-hidden reveal-element delay-300">
+                        <div class="overflow-hidden rounded-xl mb-4">
+                            <img src="images/foto-banner3.jpg" alt="Lenguaje y Expresión" class="w-full h-48 object-cover transform transition-transform duration-700 group-hover:scale-110 exp-img" loading="lazy" decoding="async">
+                        </div>
+                        <div class="exp-text relative z-10">
+                            <h3>Lenguaje y Expresión</h3>
+                            <p>Cuentacuentos interactivos, títeres y cantos rítmicos diseñados para ampliar su vocabulario y expresión gestual.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-10 px-6 lg:py-16 reveal-element">
+        <div class="max-w-[1200px] mx-auto">
+            <h2 class="font-handwriting section-title"><span class="text-primary">¿Listo</span> <span class="text-secondary">para</span> <span class="text-tertiary">Comenzar?</span></h2>
+            
+            <div class="flex flex-col lg:flex-row gap-12 align-items-stretch">
+                <!-- Columna Izquierda: Formulario de Contacto Premium -->
+                <div class="w-full lg:w-1/2 flex">
+                    <div class="contact-form-card w-full">
+                        <h3>Solicitar Información</h3>
+                        <p class="form-subtitle">Déjanos tus datos y nuestro equipo psicopedagógico se pondrá en contacto contigo para una asesoría personalizada.</p>
+                        
+                        <form id="enrollmentForm" action="https://formsubmit.co/edison.millan.2.1@gmail.com" method="POST">
+                            <!-- Configuraciones ocultas para el correo -->
+                            <input type="hidden" name="_subject" value="Nueva Solicitud de Información - Baby Mater">
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="hidden" name="_template" value="table">
+                            <div class="mb-4">
+                                <label for="parentName" class="block font-bold mb-2 text-text-dark">Nombre del Padre/Madre</label>
+                                <input type="text" name="Nombre" id="parentName" class="w-full px-4 py-3 rounded-2xl border-2 border-gray-100 bg-gray-50 focus:border-primary focus:bg-white focus:outline-none transition-colors" placeholder="Ej. María Flores" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="parentPhone" class="block font-bold mb-2 text-text-dark">Teléfono de Contacto</label>
+                                <input type="tel" name="Teléfono" id="parentPhone" class="w-full px-4 py-3 rounded-2xl border-2 border-gray-100 bg-gray-50 focus:border-primary focus:bg-white focus:outline-none transition-colors" placeholder="Ej. 987654321" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="childClassroom" class="block font-bold mb-2 text-text-dark">Aula de Interés</label>
+                                <select name="Aula de Interés" id="childClassroom" class="w-full px-4 py-3 rounded-2xl border-2 border-gray-100 bg-gray-50 focus:border-primary focus:bg-white focus:outline-none transition-colors" required>
+                                    <option value="" disabled selected>Selecciona el aula por edad</option>
+                                    <option value="pollitos">Aula Pollitos (1 año 8 meses - 2 años 1 mes)</option>
+                                    <option value="gatitos">Aula Gatitos (2 años 2 meses - 2 años 6 meses)</option>
+                                    <option value="creativos">Aula Creativos (2 años 7 meses - 3 años)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="parentMessage" class="block font-bold mb-2 text-text-dark">Mensaje o Consulta (Opcional)</label>
+                                <textarea name="Mensaje" id="parentMessage" class="w-full px-4 py-3 rounded-2xl border-2 border-gray-100 bg-gray-50 focus:border-primary focus:bg-white focus:outline-none transition-colors" rows="3" placeholder="Cuéntanos un poco sobre tu pequeño..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary hover:bg-text-dark text-white font-extrabold py-4 px-6 rounded-full transition-all duration-300 hover:-translate-y-1 shadow-[0_8px_20px_rgba(43,230,109,0.3)] hover:shadow-[0_12px_25px_rgba(32,58,67,0.2)] flex items-center justify-center gap-2 active:scale-95">
+                                Enviar Solicitud <span class="text-xl transition-transform duration-300 hover:translate-x-1">→</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Canales Directos y Banner de Matrícula -->
+                <div class="w-full lg:w-1/2 flex flex-col justify-between gap-8">
+                    <!-- Canales Rápidos -->
+                    <div class="contact-info-card">
+                        <h3>Contacto Directo</h3>
+                        <p class="info-card-subtitle">Escríbenos directamente para atención inmediata por WhatsApp o visítanos.</p>
+                        
+                        <div class="info-links-stack">
+                            <a href="https://wa.me/51978671062?text=Hola%20Baby%20Mater%2C%20deseo%20solicitar%20informaci%C3%B3n%20sobre%20el%20nido%20y%20las%20vacantes." target="_blank" class="info-link color-link-teal">
+                                <span class="info-icon">
+                                    <i class="bi bi-whatsapp"></i>
+                                </span>
+                                <div class="info-text-wrapper">
+                                    <span class="info-label">Servicio al Cliente</span>
+                                    <span class="info-value">978 671 062</span>
+                                </div>
+                            </a>
+                            
+                            <a href="https://wa.me/51944564552?text=Hola%20Baby%20Mater%2C%20me%20gustar%C3%ADa%20hacer%20una%20consulta%20con%20el%20%C3%A1rea%20Psicopedag%C3%B3gico." target="_blank" class="info-link color-link-coral">
+                                <span class="info-icon">
+                                    <i class="bi bi-chat-heart-fill"></i>
+                                </span>
+                                <div class="info-text-wrapper">
+                                    <span class="info-label">Área Psicopedagógica</span>
+                                    <span class="info-value">944 564 552</span>
+                                </div>
+                            </a>
+                            
+                            <div class="info-link static-link color-link-yellow">
+                                <span class="info-icon">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                </span>
+                                <div class="info-text-wrapper">
+                                    <span class="info-label">Nuestra Sede</span>
+                                    <span class="info-value">Jr. Jose La Mar 237 - San Miguel</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Banner de Matrícula Abierta Refinado -->
+                    <div class="contact-banner-card">
+                        <div class="banner-badge">¡Vacantes Limitadas!</div>
+                        <h4>Nido & Estimulación 2026</h4>
+                        <p>Matrículas Abiertas para el ciclo actual. Dale a tu pequeño el mejor inicio en un entorno lleno de afecto, seguridad y juego con propósito.</p>
+                        <a href="https://wa.me/51978671062?text=Hola%20Baby%20Mater%2C%20quiero%20solicitar%20una%20vacante%20para%20el%20ciclo%20actual." target="_blank" class="btn btn-banner-cta">
+                            <i class="bi bi-calendar2-check-fill me-2"></i> Solicitar Vacante Ahora
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA (FOOTER) ULTRA COMPACTO -->
+    <footer class="site-footer">
+        <div class="max-w-[900px] mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-6">
+                    <img src="images/logo.png" alt="Baby Mater Logo" class="footer-logo w-20 h-auto">
+                    <p class="footer-text mb-0 text-xs leading-snug">Centro de estimulación temprana.<br>&copy; 2026 Baby Mater.</p>
+                </div>
+                
+                <div class="footer-social-links flex gap-3">
+                    <a href="https://www.facebook.com/BabyMater" target="_blank" class="social-icon w-8 h-8 text-base flex items-center justify-center rounded-full bg-white text-text-dark hover:bg-primary hover:text-white transition-all shadow-sm" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.instagram.com/babymaterestimulacion" target="_blank" class="social-icon w-8 h-8 text-base flex items-center justify-center rounded-full bg-white text-text-dark hover:bg-tertiary hover:text-white transition-all shadow-sm" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@babymater_sm" target="_blank" class="social-icon w-8 h-8 text-base flex items-center justify-center rounded-full bg-white text-text-dark hover:bg-black hover:text-white transition-all shadow-sm" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Volver Arriba (Scroll to Top) -->
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Volver arriba">
+        <i class="bi bi-arrow-up-short"></i>
+    </button>
+
+    <!-- Archivo JS Principal y Librerías -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" defer></script>
+    <script src="js/main.js?v=1.4" defer></script>
+</body>
+</html>

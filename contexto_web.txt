@@ -1,0 +1,41 @@
+======================================================================
+1. CARACTERÍSTICAS ACTUALES DEL SISTEMA (¿Cómo es la Web?)
+======================================================================
+- Tipo de Arquitectura: Landing Page (Single Page) moderna. Toda la navegación ocurre dentro de "index.html" usando anclajes suaves (smooth scrolling).
+- Estilo y Diseño UX/UI: Lúdico, vibrante y premium (Safe for Kids). 
+  * Paleta de colores principal: Verde (#2be66d), Turquesa (#09dbc2), Coral (#ff996a) y Amarillo (#fee055).
+  * Tipografía Híbrida: "Brown Cookies" (lúdica) para Títulos/Logo y "Quicksand" (legible) para párrafos.
+  * Formas "Ultra-Suaves": Esquinas redondeadas al máximo (squircle) para botones y tarjetas.
+- Funcionalidades Especiales:
+  * Animaciones Dinámicas (Anime.js): Burbujas de fondo flotantes en bucle, mosaicos de fotos levitando, pilares que "crecen" al hacer scroll, y una corona en el logo que palpita de forma inclinada.
+  * Botones "Squishy": Micro-interacciones que encogen levemente los botones al hacer clic (efecto juguete de goma).
+  * Formulario Activo: Conectado a Formsubmit (edison.millan.2.1@gmail.com) para recepción directa de correos.
+- Rendimiento (Performance): 
+  * Aceleración por GPU (will-change) para todas las animaciones garantizando 60 FPS.
+  * Carga diferida (Lazy Load) para imágenes debajo del "fold".
+  * Precarga de fuentes web y favicon ("logo.png") integrado en la cabecera.
+
+======================================================================
+2. MAPA DE ARCHIVOS Y COMPONENTES
+======================================================================
+- index.html -> Contiene la estructura completa: Menú fijo (NavBar), Portada (Hero), Pilares (Quiénes Somos), Aulas (Pollitos, Gatitos, Creativos), Galería de Experiencias, Formulario de Contacto y Footer. Incluye configuración base de Tailwind CSS (carga síncrona para evitar parpadeos).
+- css/style.css -> Variables de colores corporativos, ajustes específicos de márgenes de anclaje (scroll-margin-top: 74px), aceleración de animaciones por hardware y override de Tailwind.
+- js/main.js -> Lógica de interacción: Menú hamburguesa para móviles, control de barra activa (scrollspy), sistema avanzado de animaciones (Anime.js) y generación dinámica de burbujas (con aceleración de renderizado).
+- fonts/Brown Cookies.otf -> Archivo de fuente local de la marca corporativa.
+- images/ -> Carpeta con los recursos gráficos del nido y el favicon (logo.png).
+
+======================================================================
+3. HISTORIAL DE CAMBIOS Y VERSIONES (Log de Modificaciones)
+======================================================================
+- [Hito 1]: Migración total de Bootstrap a Tailwind CSS para un control milimétrico del diseño responsive.
+- [Hito 2]: Incorporación de tipografía de marca (Brown Cookies) aplicada letra por letra con la paleta de colores.
+- [Hito 3]: Integración de la librería "Anime.js" para dar vida al nido (coronita palpitante, fotos de aulas con rebote elástico, y fondo de burbujas flotantes).
+- [Hito 4]: Evolución Premium de Diseño UI/UX: Tipografía híbrida para mejor lectura de padres (Quicksand), botones "squishy" y rediseño de las tarjetas a formas redondeadas súper suaves.
+- [Hito 5]: Corrección de anclajes de scroll (offset de 74px) para asegurar que el menú superior no tape el contenido de las secciones al navegar.
+- [Hito 6]: Inclusión de favicon oficial del nido en la pestaña del navegador usando "logo.png".
+- [Hito 7]: Tuning Técnico de Rendimiento: Aceleración por GPU para elementos flotantes (burbujas, fotos), "Lazy Loading" para imágenes secundarias, precarga de fuentes, y ajuste estricto en el orden de los scripts (evitando el fallo "FOUC" de Tailwind) para una carga fluida, veloz y sin pérdida de estilos.
+
+======================================================================
+4. PRÓXIMOS PASOS (Tareas Pendientes)
+======================================================================
+- [ ] Esperando nuevas instrucciones de contenido, imágenes adicionales o ajustes requeridos por el usuario.
